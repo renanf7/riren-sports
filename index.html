@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RIREN Sports</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- MENU -->
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a href="#inicio" class="logo-link"><img src="logo.png" alt="Logo RIREN Sports" class="logo-menu"></a>
+      <nav>
+        <a href="#inicio">Início</a>
+        <a href="#categorias">Categorias</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#sobre">Sobre nós</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 1. INÍCIO -->
+  <section id="inicio" class="hero">
+    <div class="container hero-conteudo">
+      <div class="hero-texto">
+        <img src="logo.png" alt="Logo RIREN Sports" class="logo-hero">
+        <h1>Performance e qualidade para quem vive o esporte</h1>
+        <p>Materiais esportivos para atletas, clubes, academias e escolas.</p>
+        <a href="#produtos" class="botao">Conhecer os produtos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CATEGORIAS -->
+  <section id="categorias" class="secao">
+    <div class="container">
+      <h2>Categorias</h2>
+      <div class="grade-categorias">
+        <button class="categoria" onclick="irParaCategoria('futebol')">Futebol</button>
+        <button class="categoria" onclick="irParaCategoria('uniformes')">Uniformes</button>
+        <button class="categoria" onclick="irParaCategoria('acessorios')">Acessórios</button>
+        <button class="categoria" onclick="irParaCategoria('treino')">Treino e Fitness</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PRODUTOS -->
+  <section id="produtos" class="secao escura">
+    <div class="container">
+      <h2>Produtos</h2>
+      <div class="filtros">
+        <button class="filtro ativo" id="filtro-todos" onclick="filtrar('todos', this)">Todos</button>
+        <button class="filtro" id="filtro-futebol" onclick="filtrar('futebol', this)">Futebol</button>
+        <button class="filtro" id="filtro-uniformes" onclick="filtrar('uniformes', this)">Uniformes</button>
+        <button class="filtro" id="filtro-acessorios" onclick="filtrar('acessorios', this)">Acessórios</button>
+        <button class="filtro" id="filtro-treino" onclick="filtrar('treino', this)">Treino e Fitness</button>
+      </div>
+      <div id="lista-produtos" class="grade-produtos"></div>
+    </div>
+  </section>
+
+  <!-- 4. SOBRE NÓS -->
+  <section id="sobre" class="secao">
+    <div class="container sobre-conteudo">
+      <img src="logo.png" alt="Logo RIREN Sports" class="logo-sobre">
+      <div>
+        <h2>Sobre nós</h2>
+        <p>A RIREN Sports é uma empresa que trabalha com o fornecimento de materiais esportivos para atletas, clubes, academias e instituições de ensino.</p>
+        <p>Nosso compromisso é entregar produtos com durabilidade, desempenho e qualidade, com suporte e garantia de fábrica.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CONTATO -->
+  <section id="contato" class="secao escura">
+    <div class="container">
+      <h2>Contato</h2>
+      <form id="formulario" onsubmit="enviarFormulario(event)">
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" required>
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" required>
+
+        <label for="telefone">Telefone</label>
+        <input type="tel" id="telefone" required>
+
+        <label for="produto">Produto de interesse</label>
+        <select id="produto">
+          <option value="">Selecione um produto</option>
+        </select>
+
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" rows="4" required></textarea>
+
+        <button type="submit" class="botao">Enviar</button>
+      </form>
+      <p id="resposta"></p>
+    </div>
+  </section>
+
+  <!-- 6. RODAPÉ -->
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <img src="logo.png" alt="Logo RIREN Sports" class="logo-rodape">
+      <p>RIREN Sports Comércio &amp; Artigos Esportivos Ltda.</p>
+      <div class="rodape-links">
+        <a href="#inicio">Início</a>
+        <a href="#categorias">Categorias</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#sobre">Sobre nós</a>
+        <a href="#contato">Contato</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
